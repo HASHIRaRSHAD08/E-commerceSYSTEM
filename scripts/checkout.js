@@ -1,9 +1,7 @@
 import { renderOrrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
-//import "../data/cart-class.js";
-//import "../data/backend-practice.js";
 import { loadProducts, loadProductsFetch } from "../data/products.js";
-import { loadCart } from "../data/cart-class.js";
+import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
   try {

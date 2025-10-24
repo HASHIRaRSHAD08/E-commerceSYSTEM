@@ -1,4 +1,4 @@
-import formatCurrency from "../scripts/utils/money.js";
+import { API_URL } from "./config.js";
 
 export function getProduct(productId) {
   let matchingProduct;
@@ -79,12 +79,16 @@ class Appliance extends Product {
   }
 }
 
-export let products = [];
+let products = [];
+
+export function getProducts() {
+  return products;
+}
 
 //Through Fetch Request
 export function loadProductsFetch() {
   const promise = fetch(
-    "https://hashir58.github.io/Amazon-Clone-Products/MyProducts.json"
+    `${API_URL}/products`
   )
     .then((response) => {
       return response.json();

@@ -1,4 +1,4 @@
-import { cart } from "../../data/cart-class.js";
+import { cart, removeFromCart, updateQuantity, updateDeliveryOption } from "../../data/cart.js";
 import { products, getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import {
@@ -113,7 +113,7 @@ export function renderOrrderSummary() {
   document.querySelectorAll(".js-delete-link").forEach((link) => {
     link.addEventListener("click", () => {
       const productId = link.dataset.productId;
-      cart.removeFromCart(productId);
+      removeFromCart(productId);
 
       const conatiner = document.querySelector(
         `.js-cart-item-container-${productId}`
@@ -166,17 +166,13 @@ export function renderOrrderSummary() {
           if (event.key === "Enter") {
             const newQuantity = parseInt(newInput.value);
 
-            if (
-              newQuantity !== "" &&
-              newQuantity != 0 &&
-              !(newQuantity > 1000)
-            ) {
-              quantityLabel.textContent = newQuantity;
-
-              // Update the cart quantity
-              cart.updateQuantity(productId, newQuantity);
-
-              updateCheckoutQuantity();
+            if (newQuantity > 0 && newQuantity < 1000) {
+              updateQuantity(productId, newQuantity);
+              renderOrrderSummary();
+              renderPaymentSummary();
+            } else if (newQuantity === 0) {
+              removeFromCart(productId);
+              renderOrrderSummary();
               renderPaymentSummary();
             } else {
               console.error(
@@ -206,7 +202,7 @@ export function renderOrrderSummary() {
           if (newQuantity !== "" && newQuantity != 0 && !(newQuantity > 1000)) {
             quantityLabel.textContent = newQuantity;
 
-            cart.updateQuantity(productId, newQuantity);
+            updateQuantity(productId, newQuantity);
 
             updateCheckoutQuantity();
           } else {
@@ -241,7 +237,7 @@ export function renderOrrderSummary() {
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
     element.addEventListener("click", () => {
       const { productId, deliveryOptionId } = element.dataset;
-      cart.updateDeliveryOption(productId, deliveryOptionId);
+      updateDeliveryOption(productId, deliveryOptionId);
       renderOrrderSummary();
       renderPaymentSummary();
     });

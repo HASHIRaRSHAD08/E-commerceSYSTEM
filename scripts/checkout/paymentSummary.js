@@ -1,15 +1,16 @@
-import { cart } from "../../data/cart-class.js";
-import { products, getProduct } from "../../data/products.js";
+import { cart } from "../../data/cart.js";
+import { getProduct } from "../../data/products.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import { formatCurrency } from "../utils/money.js";
 import { addOrder } from "../../data/orders.js";
+import { API_URL, TAX_RATE } from "../../data/config.js";
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
   let ItemsInCart = 0;
 
-  cart.cartItems.forEach((cartItem) => {
+  cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     productPriceCents += product.priceCents * cartItem.quantity;
 
@@ -23,7 +24,7 @@ export function renderPaymentSummary() {
   console.log(shippingPriceCents);
 
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
-  const taxCents = totalBeforeTaxCents * 0.1;
+  const taxCents = totalBeforeTaxCents * TAX_RATE;
 
   const totalCents = totalBeforeTaxCents + taxCents;
 
@@ -78,7 +79,7 @@ export function renderPaymentSummary() {
     .querySelector(".js-place-order")
     .addEventListener("click", async () => {
       try {
-        const response = await fetch("https://supersimplebackend.dev/orders", {
+        const response = await fetch(`${API_URL}/orders`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
